@@ -244,3 +244,22 @@ M1 唯一验收标准：**双击运行后能看到一张思维导图，能拖动
   3. 左键不平移 —— 内核默认 `mouseSelectionButton = 0` 把左键判给框选；改为 `2`（右键框选、左键平移）。
 - **未做**：NSIS 安装包（需联网下载，本机 CDN 不稳）、真人手点手感、高 DPI/多屏适配、数据持久化。
 - 完整记录：`docs\m1-acceptance.md`；交接台账：`docs\handoff-m1.md`。
+
+## 11. M2 收口（2026-12-08 已完成）
+
+M2 = **文件读写 + 原生菜单 + 自动保存 + 最近文件**（计划 2.0 人日）。
+
+- **结论：通过。** 产物 `src-tauri\target\release\fluxmindmap.exe`（3,502,592 B，2026-12-08 18:25:54，
+  免安装双击即用，交付版不含调试端口，9222 未监听）。
+- **验收方式**：CDP 下发真实鼠标/键盘事件跑六项（`reports\cdp-verify-m2.cjs` → `reports\m2-verify.jsonl`），
+  另用 Win32 侧探针确认菜单真实挂载、菜单项可触发、真实键盘 `Ctrl+N` 生效
+  （`reports\probe-native-menu.ps1` / `probe-menu-command.ps1` / `probe-menu-accel.ps1`）。
+- **逐条结果**：保存落盘 ✅ / 打开还原 ✅ / 最近文件 ✅ / 脏标记 ✅ / 自动保存 ✅ / 快捷键 Ctrl+N ✅，
+  `failed=0`；M1 五项回归同时通过（`reports\m1-verify-rerun.jsonl`，5/5）。
+- **架构选择**：文件读写走**自定义 Tauri command + 标准库 `std::fs`**，不用 `tauri-plugin-fs` ——
+  后者有路径作用域限制，用户在系统对话框里选的路径不在作用域内。
+  对话框用 `tauri-plugin-dialog`（系统原生「打开/保存」）。
+- **修掉的真问题**：原生菜单的**加速键在 WebView2 宿主里收不到**（焦点在 WebView2 子窗口，
+  父窗口菜单拿不到 `WM_KEYDOWN`，WebView2 还会吞 Ctrl+N）→ 快捷键在前端 `keydown` 里再接一遍。
+- **未做**：真人手点系统对话框、关闭前未保存提示、NSIS 安装包、大导图性能。
+- 完整记录：`docs\m2-acceptance.md`；交接台账：`docs\handoff-m2.md`。

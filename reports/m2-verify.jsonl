@@ -1,0 +1,7 @@
+{"item":"1-保存落盘","pass":true,"detail":"返回=true 文件存在=true 根主题=\"FluxMindmap\" 节点数=17"}
+{"item":"2-打开还原","pass":true,"detail":"返回=true 界面根主题=\"M2 打开验证\" 界面节点数=3 期望=\"M2 打开验证\"/3 当前路径=F:\\soft\\00selfmade\\FluxMindmap\\reports\\tmp-m2-open.json"}
+{"item":"3-最近文件","pass":true,"detail":"最近文件条数=2 含打开项=true 含保存项=true 首位=F:\\soft\\00selfmade\\FluxMindmap\\reports\\tmp-m2-open.json"}
+{"item":"4-脏标记","pass":true,"detail":"改字后=\"M2 打开验证改\" 期望=\"M2 打开验证改\" dirty=true 路径=F:\\soft\\00selfmade\\FluxMindmap\\reports\\tmp-m2-open.json"}
+{"item":"5-自动保存","pass":true,"detail":"文件主题=\"M2 打开验证改\" 落盘时间前=2026-12-08T10:23:41.309Z 后=2026-12-08T10:24:00.116Z"}
+{"item":"6-快捷键Ctrl+N","pass":true,"detail":"按Ctrl+N后根主题=\"新导图\" 期望=\"新导图\" dirty=true 路径=null"}
+{"summary":true,"total":6,"failed":0}

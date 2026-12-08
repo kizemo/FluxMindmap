@@ -1,0 +1,26 @@
+{
+  "pid": 1061564,
+  "hwnd": 2100654,
+  "hMenu": 68295337,
+  "hasMenu": true,
+  "topLevel": [
+    {
+      "title": "文件",
+      "items": [
+        "新建\tCtrl+N",
+        "打开…\tCtrl+O",
+        "保存\tCtrl+S",
+        "另存为…\tCtrl+Shift+S",
+        "最近文件",
+        "退出\tCtrl+Q"
+      ]
+    },
+    {
+      "title": "帮助",
+      "items": [
+        "关于 FluxMindmap"
+      ]
+    }
+  ],
+  "topLevelCount": 2
+}

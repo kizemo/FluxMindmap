@@ -9,19 +9,25 @@ Windows 桌面思维导图应用。内核基于 [mind-elixir](https://github.com
 **M1 已收口**：打包产物双击运行后能看到一张思维导图，能拖动、能双击改字、能折叠 —— 五项验收全部通过。
 验收不是肉眼认字，是用 CDP 下发真实鼠标/键盘事件逐条判定，证据见 [`docs/m1-acceptance.md`](docs/m1-acceptance.md)。
 
+**M2 已收口**：文件读写（`.json` 保存 / 打开）、原生菜单（文件 / 帮助）、自动保存、最近文件 —— 六项验收全部通过，
+外加 M1 五项回归。证据见 [`docs/m2-acceptance.md`](docs/m2-acceptance.md)。
+
 已完成：
 
 - Tauri 2 外壳与 `FluxMindmap` 应用图标（由 `logo.png` 生成 ico / icns / png 全套）
 - mind-elixir 内核 vendor 进仓库，可按需直接改这个库
 - 首屏示例导图、拖动平移、双击改字、折叠展开、撤销重做
-- 免安装可执行文件 `src-tauri/target/release/fluxmindmap.exe`（M1 交付物，双击即用；该文件是本地构建产物，未入库，从源码按上面的命令自行构建）
+- 文件读写：保存 / 另存为 / 打开 `.json`（系统原生对话框）
+- 原生菜单：新建 / 打开 / 保存 / 另存为 / 最近文件 / 退出，以及帮助菜单
+- 自动保存（30 秒静默写回）与最近文件面板
+- 免安装可执行文件 `src-tauri/target/release/fluxmindmap.exe`（双击即用；该文件是本地构建产物，未入库，从源码按上面的命令自行构建）
 
 尚未完成：
 
-- NSIS 安装包（打包需联网下载 NSIS 与 WebView2 bootstrapper，本机对 CDN 长连接不稳，暂缓）
-- 文件读写（保存 / 打开 `.json`）
 - 导出 PNG / SVG / Markdown
-- 最近文件、自动保存
+- 图片粘贴 / 拖入、`.json` 文件关联（双击直接打开）
+- 关闭窗口时的未保存提示
+- NSIS 安装包（打包需联网下载 NSIS 与 WebView2 bootstrapper，本机对 CDN 长连接不稳，暂缓）
 - 安装包签名与自动更新
 
 ## 技术栈

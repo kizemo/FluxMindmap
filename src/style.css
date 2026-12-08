@@ -21,3 +21,74 @@ body {
   cursor: default;
   user-select: none;
 }
+
+/* ---- M2: 操作提示条 ---- */
+.fm-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #f2f4f7;
+  background: rgba(28, 32, 38, 0.92);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+  z-index: 9999;
+  pointer-events: none;
+}
+
+.fm-toast-error {
+  background: rgba(150, 32, 32, 0.94);
+}
+
+/* ---- M2: 最近文件面板 ---- */
+#fm-recent {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  width: 260px;
+  max-height: 60vh;
+  overflow: auto;
+  display: none;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px;
+  background: rgba(250, 251, 253, 0.97);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 8px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.2);
+  z-index: 9998;
+}
+
+#fm-recent.fm-recent-open {
+  display: flex;
+}
+
+.fm-recent-title {
+  font-size: 12px;
+  color: #555555;
+  margin-bottom: 4px;
+}
+
+.fm-recent-empty {
+  font-size: 12px;
+  color: #888888;
+}
+
+.fm-recent-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font-size: 13px;
+  padding: 5px 6px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: #222222;
+  cursor: pointer;
+}
+
+.fm-recent-item:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
