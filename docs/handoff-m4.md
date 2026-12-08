@@ -162,9 +162,12 @@ FluxMindmap = 一个 Windows 桌面版思维导图应用。
 
 ```
 分支：main
-远端：origin/main = e4f4d76（M4 收口）—— M1/M2/M3/M4 均已推送，本地与远端 0/0 同步
+远端：origin/main 已含 M4 收口提交 e4f4d76 及其后的台账订正提交 —— M1/M2/M3/M4 均已推送
+推送核验（实测）：`git ls-remote origin refs/heads/main` 返回的 sha 与本地 HEAD 一致；
+                 `git rev-list --left-right --count origin/main...main` = `0  0`（本地与远端完全同步）
+                 —— 远端 head 具体 sha 以 `git ls-remote` 实时回读为准，不在本文件写死（会随本文件自身提交而变）
 未推送：无
-本轮 M4 提交：e4f4d76「M4: NSIS 打包 + 安装器 + 卸载钩子 + 真机安装验收（九项全过）」（19 files changed）
+本轮 M4 代码提交：e4f4d76「M4: NSIS 打包 + 安装器 + 卸载钩子 + 真机安装验收（九项全过）」（19 files changed）
 本轮改动文件：
   M package.json / pnpm-lock.yaml     —— Tauri CLI 降到 2.12.0
   M src-tauri/tauri.conf.json          —— 加 bundle.windows.nsis.installerHooks
