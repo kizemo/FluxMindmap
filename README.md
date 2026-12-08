@@ -14,7 +14,7 @@ Windows 桌面思维导图应用。内核基于 [mind-elixir](https://github.com
 - Tauri 2 外壳与 `FluxMindmap` 应用图标（由 `logo.png` 生成 ico / icns / png 全套）
 - mind-elixir 内核 vendor 进仓库，可按需直接改这个库
 - 首屏示例导图、拖动平移、双击改字、折叠展开、撤销重做
-- 免安装可执行文件 `src-tauri/target/release/fluxmindmap.exe`（M1 交付物，双击即用）
+- 免安装可执行文件 `src-tauri/target/release/fluxmindmap.exe`（M1 交付物，双击即用；该文件是本地构建产物，未入库，从源码按上面的命令自行构建）
 
 尚未完成：
 

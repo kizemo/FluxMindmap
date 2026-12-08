@@ -206,7 +206,7 @@ cargo install tauri-cli --version "^2"
 | **Tauri CLI** | ⚠️ **全局 exe 已损坏，改用项目级** | `C:\Users\Duanyi\.cargo\bin\tauri.exe` 读取报「文件或目录损坏且无法读取」→ 一律用 `pnpm exec tauri ...`（`@tauri-apps/cli` 2.13.0） |
 | Node / pnpm | ✅ | v26.13.0 / 12.16.1 |
 | rust-anything 5.2.0 | ✅ **已装好并验证** | `tools\ra\bin\rust-anything.exe`（42,487,296 B），入口 `tools\ra\ra.cmd`；`--version` 输出 `rust-anything 5.2.0`、`EXIT=0`；跨目录调用同样可用 |
-| git | ✅ **已初始化并对齐远程** | 仓库根 `F:\soft\00selfmade\FluxMindmap`，origin = `https://github.com/kizemo/FluxMindmap.git`，HEAD = `846e097 Initial commit`（远程只有 LICENSE + README，本地工作区未被覆盖） |
+| git | ✅ **已初始化并对齐远程，M1 已推送** | 仓库根 `F:\soft\00selfmade\FluxMindmap`，origin = `https://github.com/kizemo/FluxMindmap.git`，默认分支 `main`；2026-12-08 推送 `846e097..720457e`，远端 `refs/heads/main` = `720457ebef3fe25bbd0f32169529fa375d0d1b24`（与本地 HEAD 一致），远端树 182 文件 / 4,282,864 B，不含 target/exe/node_modules |
 
 **要点 1：`cargo` 不在 PATH 且没有 shim，所有脚本必须用完整路径调用。** 建议开机脚本或项目脚本里显式设置 `CARGO_HOME` / `RUSTUP_HOME`，否则 cargo 会去 E 盘找缓存、重复下载。
 

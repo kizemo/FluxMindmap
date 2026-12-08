@@ -139,7 +139,12 @@ $env:RUSTUP_HOME = 'C:\Users\Duanyi\.rustup'
     用 CDP 造双击时两次 pointerup 的 target 必须完全一致，否则不触发。
 12. 内核 `.me-root` 是**外层容器 div**，真正的可点文字在 `.me-root > .me-tpc`；
     对着 `.me-root` 的几何中心点，常常点不到文字。
-13. **抓 WebView2 窗口会被裁**：非 DPI 感知进程里 `GetWindowRect` 返回虚拟化逻辑坐标，
+13. **远端分支名是 `main` 不是 `master`**：`git push origin master` 会报
+    `error: src refspec master does not match any`（本地分支也叫 `main`）。
+    一律用 `push -u origin HEAD:main`。
+14. **git push 别动全局 config**：用 `-c 'credential.helper=' -c 'credential.helper=!gh auth git-credential'`
+    临时挂 gh 凭据助手，避免把 token 写进命令行或改写用户全局 git config。
+15. **抓 WebView2 窗口会被裁**：非 DPI 感知进程里 `GetWindowRect` 返回虚拟化逻辑坐标，
     而 `PrintWindow` 按设备像素绘制 —— 拿逻辑尺寸建位图只会截到窗口左上角一块，
     看上去像"导图跑偏"。必须用 `GetDpiForWindow(hwnd)` 换算物理尺寸再建位图
     （本机 dpr 1.75，逻辑 1294×857 → 位图要 2264×1500）。
@@ -148,3 +153,18 @@ $env:RUSTUP_HOME = 'C:\Users\Duanyi\.rustup'
 
 - 本项目**不要**读 `E:\Users\Duanyi\.minimax\.minimax\maintenance\task-state\LATEST.md`，
   那是别的项目的交接卡。判断"还有哪些没做完"只认本仓库 `docs\` 下的台账。
+
+## 10. GitHub 推送记录（2026-12-08）
+
+- 已把 M1 推到 `https://github.com/kizemo/FluxMindmap.git` 的 **`main`** 分支：
+  `846e097..720457e  HEAD -> main`，`PUSH_EXIT=0`，`branch 'main' set up to track 'origin/main'`。
+- 推送后回读核验：远端 `refs/heads/main` = `720457ebef3fe25bbd0f32169529fa375d0d1b24`，
+  与本地 HEAD 一致；`git status -sb` = `## main...origin/main`（无 ahead/behind）。
+- 远端树含 **182 个文件 / 4,282,864 B**；已核验**不含** `src-tauri/target/`、`*.exe`、
+  `node_modules/`、`tools/ra/bin/`、`.partial` 等大件/本地产物（由 `.gitignore` 挡掉）。
+- 推送方式（**不写全局 git config**，不改用户环境）：
+  `git -C <root> -c 'credential.helper=' -c 'credential.helper=!gh auth git-credential' push -u origin HEAD:main`
+  —— 用 `gh auth git-credential` 当临时凭据助手，token 不出现在命令行里。
+- `gh` 已登录 `kizemo`，scopes 含 `repo`（缺 `read:org`，本次用不到）。
+- **GitHub Release 尚未创建**（仓库目前无 tag、无 release）。若要发 exe 附件，需另走
+  `gh release create` 并附带 `src-tauri\target\release\fluxmindmap.exe`。
