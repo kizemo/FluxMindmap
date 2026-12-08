@@ -153,8 +153,9 @@ FluxMindmap = 一个 Windows 桌面版思维导图应用。
 
 1. ~~**是否把 M4 的本地提交推送到 GitHub `main`**？~~ —— **已裁决：已推送**（2026-12-08，用户回复「推送」）。
    推送 commit = `e4f4d76`（M4 收口，19 files changed）；推送前 `origin/main` = `2abced8`，本地领先 1 个 commit；
-   推送后回读 `git ls-remote origin refs/heads/main` = `e4f4d76414635b48b434ca22e0831f5fbe34effc`，
+   推送后回读（**该次推送后即时读数**）`git ls-remote origin refs/heads/main` = `e4f4d76414635b48b434ca22e0831f5fbe34effc`，
    `rev-list --left-right --count origin/main...main` = `0  0`，本地与远端完全同步。
+   （其后又补了两次纯文档提交，远端 head 已前移；当前 head 以 `git ls-remote` 实时回读为准。）
 2. **是否采购代码签名证书**？不签的话对外分发时 SmartScreen 必拦（用户要点「更多信息 → 仍要运行」）。
 3. **是否启动阶段二（Rust 数据核心）**？
 
