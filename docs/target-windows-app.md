@@ -128,7 +128,8 @@
 | M3 | 导出 + 图片粘贴/拖入 + 文件关联 | 2.0 | ✅ 已完成 |
 | M4 | 打包、安装、签名前检查、真机验收 | 1.0 | ✅ 已完成（2026-12-08） |
 | M5 | 安装路径策略（默认 D 盘）+ 签名前清单未覆盖项补齐 | 1.0 | ✅ 已完成（2026-12-08） |
-| | **合计** | **~8.5 人日** | **v0.1 可交付** |
+| M6 | installMode → perMachine + 未签名交付裁决 + 阶段二 Rust 核心启动 | 2.0 | ✅ 已完成（2026-12-09） |
+| | **合计** | **~10.5 人日** | **v0.1 可交付** |
 
 **M4 结束 = 可以交付的 v0.1**（一个真正装在 Windows 上的思维导图应用）
 
@@ -338,3 +339,42 @@ M5 = **安装路径策略 + 签名前清单未覆盖项补齐**（计划 1.0 人
   「无 WebView2 且无网」的整段安装未实测、多机 / 多版本 Windows 矩阵、
   真人手点系统对话框、高 DPI 多显示器、大导图性能、单实例、git tag / GitHub Release。
 - 完整记录：`docs\m5-acceptance.md`；交接台账：`docs\handoff-m5.md`。
+
+## 14. M6 收口（2026-12-09 已完成）
+
+M6 = **installMode 改 perMachine + 未签名交付裁决 + 阶段二 Rust 核心启动**（用户三条裁决）。
+
+- **结论：通过 —— 唯一硬阻塞已解除，本项目当前没有硬阻塞。**
+  产物 `src-tauri\target\release\bundle\nsis\FluxMindmap_0.1.0_x64-setup.exe`
+  （**3,118,527 B**，SHA256 `307C7B082D160C93D78919D29681A17A0FD1DDCBDB29117E9BBEB3DB6E769A2F`，mtime 2026-12-09 00:29:22），
+  **机器级安装**（HKLM 记账 + All Users 开始菜单 + `RequestExecutionLevel admin`），
+  默认仍装到 `D:\Program Files\fluxmindmap`。
+- **验收方式**：**十六项**真机安装验收（`reports\m6-install-verify.ps1` → `reports\m6-install-verify.jsonl`，
+  `total=16, failed=0`）；其中「卸载后安装路径记录键残留」经 **M4 旧包（currentUser）对照实测**
+  判定为**上游既有行为，不是缺陷**（该键正是「卸载后重装仍装同一路径」的实现基础）。
+- **裁决 1 · 不采购签名证书 → 交付未签名包**（产品决策，不再是阻塞项）：
+  SmartScreen「未知发布者」是**已知且接受**的后果；`tauri.conf.json` 有意**不填**
+  `certificateThumbprint` / `timestampUrl` / `digestAlgorithm` / `timestampAlgorithm`。
+  「未签名」不等于「未验证」——交付可信度由**可回读哈希 + 逐项验收读数**承担。
+- **裁决 2 · 阶段二（Rust 数据核心）已启动**：crate `crates\flux-mind-core` 落盘并全绿
+  （**61 测试 + 1 doctest 全过**、clippy **0 告警**、rustfmt **0 diff**），
+  并按 §5 规定的 **Tauri command** 绑定形态接入 `src-tauri`（`cargo test` **7/7 过**）。
+  **前端尚未切换** ⇒ 「Rust 数据核心已启用」**不成立**，只能说「通路已打通、契约已用测试锁住」。
+  阶段一单元完成度 **4/8**（`types`/plaintext 双向/`objectManipulation` 已做；
+  `treePatch` 的 `diffTree`+`applyDataOps`、`pubsub`、`historyStack` **未做**），
+  且**尚未做与 JS 实现的逐字节对拍**。
+- **裁决 3 · installMode → perMachine**：除了改 `tauri.conf.json`，
+  **必须同步改 `src-tauri\nsis-hooks.nsh`** —— 把硬编码的 `HKCU` 换成 NSIS 原生根键
+  **`SHELL_CONTEXT`**（它随 `SetShellVarContext` 在 HKCU/HKLM 间切换，Tauri 的
+  `APP_ASSOCIATE`/`APP_UNASSOCIATE` 用的就是它）。
+  不改 ⇒「关联写进 HKLM、卸载钩子去 HKCU 找」⇒ `.fmm` 键卸载后**必然残留**。
+- **挖出并纠正一个判据盲点**：M5 验收脚本用 `Clear-RecordedInstallKeys` 手动删注册表键，
+  **掩盖了**「卸载后路径记录键残留」的真实状态。M6 脚本改成「先卸载、再读真实状态」。
+- **环境缺陷（非代码问题）**：**stable toolchain 的 `rustfmt.exe` 是坏镜像**
+  （文件可读但 `CreateProcess` 报 os error 1392），⇒ `cargo fmt` **必然失败**；
+  改用 `1.90.0` toolchain 的 `rustfmt.exe --edition 2021 --check` 逐文件跑，实测**零 diff**。
+- **未做**：标准用户账号下的安装（UAC 提权路径）、无 D 盘机器的 C 盘回落分支、
+  「无 WebView2 且无网」的整段安装、多机 / 多版本 Windows 矩阵、真人手点系统对话框、
+  高 DPI 多显示器、大导图性能、单实例、crate 依赖树的 OSV 扫描与第三方声明重生成、
+  git tag / GitHub Release / `tauri-updater`。
+- 完整记录：`docs\m6-acceptance.md`；交接台账：`docs\handoff-m6.md`。

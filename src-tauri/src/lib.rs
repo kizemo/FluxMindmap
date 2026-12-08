@@ -5,6 +5,11 @@ use std::sync::{Mutex, OnceLock};
 use tauri::menu::{IsMenuItem, Menu, MenuItem, PredefinedMenuItem, Submenu};
 use tauri::{AppHandle, Emitter, Manager};
 
+// 阶段二 Rust 数据核心。crate 是纯数据层（不依赖 Tauri），
+// 这一层只做 JSON 编解码与错误转字符串，command 签名保持薄。
+use flux_mind_core::plaintext::{mind_elixir_to_plaintext, plaintext_to_mind_elixir};
+use flux_mind_core::MindElixirData;
+
 /// 最近文件最多保留多少条。
 const RECENT_MAX: usize = 10;
 
@@ -163,6 +168,33 @@ fn push_recent(app: AppHandle, path: String) -> Result<Vec<String>, String> {
     Ok(list)
 }
 
+// ---------------------------------------------------------------------------
+// 阶段二 Rust 数据核心的 Tauri command 入口。
+//
+// 绑定形态（docs\target-windows-app.md §5）：Rust 数据核心 ←→ Tauri command。
+// crate 本身是纯数据层、不依赖 Tauri；这一层负责 JSON 编解码与错误转字符串，
+// 前端只需要 invoke，不用碰 Rust 类型。
+//
+// 注意：前端目前**还没有**调用这两个 command（纯文本大纲导入/导出是 M7 的新功能），
+// 这里先把通路打通并锁住编解码契约。
+// ---------------------------------------------------------------------------
+
+/// 纯文本大纲 → 导图数据。返回 JSON 字符串（形状 = `map.getData()`），
+/// 前端拿到后可以直接 `map.refresh(JSON.parse(json))`。
+#[tauri::command]
+fn fm_plaintext_to_map(text: String, root_name: String) -> Result<String, String> {
+    let data = plaintext_to_mind_elixir(&text, &root_name).map_err(|e| e.to_string())?;
+    serde_json::to_string(&data).map_err(|e| format!("序列化失败：{e}"))
+}
+
+/// 导图数据 → 纯文本大纲。输入是 `map.getData()` 的形状（`nodeData` + `arrows`）。
+#[tauri::command]
+fn fm_map_to_plaintext(data: serde_json::Value) -> Result<String, String> {
+    let parsed: MindElixirData =
+        serde_json::from_value(data).map_err(|e| format!("解析失败：{e}"))?;
+    Ok(mind_elixir_to_plaintext(&parsed))
+}
+
 /// 构建原生菜单。菜单项只负责把动作 id 抛给前端，具体的文件对话框与落盘在前端做。
 fn build_menu(app: &AppHandle) -> tauri::Result<Menu<tauri::Wry>> {
     let new_item = MenuItem::with_id(app, "new", "新建", true, Some("CmdOrCtrl+N"))?;
@@ -211,7 +243,9 @@ pub fn run() {
             read_binary_base64,
             take_startup_file,
             read_recent,
-            push_recent
+            push_recent,
+            fm_plaintext_to_map,
+            fm_map_to_plaintext
         ])
         .setup(|app| {
             // 文件关联：安装器把 .fmm 交给本程序时，路径出现在 argv 里。
@@ -277,5 +311,23 @@ mod tests {
     fn startup_argument_ignores_non_map_files() {
         let args = vec!["C:\\tmp\\notes.txt".to_string()];
         assert!(first_map_argument(args).is_none());
+    }
+
+    #[test]
+    fn rust_core_plaintext_round_trip_through_the_command_boundary() {
+        let json = fm_plaintext_to_map("- Root\n  - Child\n".into(), "Root".into()).unwrap();
+        let value: serde_json::Value = serde_json::from_str(&json).unwrap();
+        // 前端拿到的必须是 map.getData() 的形状：nodeData 是单个根节点。
+        assert!(value.get("nodeData").is_some());
+        assert_eq!(value["nodeData"]["topic"], "Root");
+        assert_eq!(value["nodeData"]["children"][0]["topic"], "Child");
+
+        let text = fm_map_to_plaintext(value).unwrap();
+        assert_eq!(text, "- Root\n  - Child\n");
+    }
+
+    #[test]
+    fn rust_core_rejects_empty_plaintext() {
+        assert!(fm_plaintext_to_map("   \n".into(), "Root".into()).is_err());
     }
 }

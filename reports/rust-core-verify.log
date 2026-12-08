@@ -1,0 +1,198 @@
+=== cargo test --offline ===
+warning: failed to save last-use data
+This may prevent cargo from accurately tracking what is being used in its global cache. This information is used for automatically removing unused data in the cache.
+
+file is not a database
+
+Caused by:
+  Error code 26: file is not a database
+   Compiling flux-mind-core v0.1.0 (F:\soft\00selfmade\FluxMindmap\crates\flux-mind-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.84s
+     Running unittests src\lib.rs (crates\flux-mind-core\target\debug\deps\flux_mind_core-9395e259192d2187.exe)
+
+running 60 tests
+test model::tests::absent_optional_fields_are_omitted ... ok
+test model::tests::mind_elixir_data_uses_camel_case_keys ... ok
+test model::tests::missing_topic_decodes_as_empty_string ... ok
+test model::tests::empty_node_style_is_empty_and_serializes_as_object ... ok
+test model::tests::direction_uses_the_numeric_javascript_encoding ... ok
+test object_manipulation::tests::insert_parent_node_on_the_root_is_a_no_op ... ok
+test object_manipulation::tests::insert_node_next_to_the_root_is_a_no_op ... ok
+test object_manipulation::tests::get_node_by_id_and_find_path_by_id ... ok
+test model::tests::missing_id_is_a_deserialization_error ... ok
+test model::tests::node_style_keeps_known_and_unknown_keys ... ok
+test object_manipulation::tests::insert_parent_node_replaces_the_node_and_adopts_it ... ok
+test model::tests::node_obj_round_trips_through_json ... ok
+test object_manipulation::tests::move_node_adopts_the_direction_of_a_main_branch_target ... ok
+test object_manipulation::tests::move_node_before_and_after_the_target ... ok
+test object_manipulation::tests::move_node_before_the_root_returns_false_and_detaches_the_node ... ok
+test object_manipulation::tests::move_node_can_promote_a_node_to_a_sibling_of_its_parent ... FAILED
+test model::tests::node_obj_serializes_with_mind_elixir_field_names ... FAILED
+test model::tests::tags_accept_plain_text_and_objects ... ok
+test object_manipulation::tests::insert_node_places_the_node_before_and_after_the_target ... ok
+test object_manipulation::tests::is_descendant_or_self_detects_self_descendants_and_ancestors ... ok
+test object_manipulation::tests::move_node_into_a_target_appends_it_as_the_last_child ... ok
+test object_manipulation::tests::move_node_clears_the_direction_when_the_target_is_deeper ... FAILED
+test object_manipulation::tests::move_node_rejects_moving_a_node_into_its_own_subtree ... ok
+test object_manipulation::tests::move_node_keeps_the_direction_when_the_moved_node_has_none ... FAILED
+test object_manipulation::tests::remove_node_detaches_the_subtree_and_returns_the_sibling_count ... ok
+test object_manipulation::tests::remove_node_on_the_root_is_a_no_op ... ok
+test object_manipulation::tests::remove_node_reports_an_unknown_path ... ok
+test plaintext::tests::a_summary_without_siblings_is_dropped ... ok
+test plaintext::tests::a_topic_that_starts_with_a_brace_becomes_a_summary ... ok
+test plaintext::tests::a_topic_that_starts_with_gt_but_is_no_arrow_stays_a_node ... ok
+test plaintext::tests::an_empty_style_block_is_not_a_style ... ok
+test plaintext::tests::an_invalid_style_block_is_ignored_and_stays_in_the_topic ... ok
+test plaintext::tests::an_unresolvable_reference_stays_the_raw_reference ... ok
+test plaintext::tests::blank_lines_are_ignored ... ok
+test plaintext::tests::empty_input_is_rejected ... ok
+test plaintext::tests::escapes_a_leading_marker_of_a_topic ... ok
+test plaintext::tests::escapes_a_topic_with_a_line_break ... ok
+test plaintext::tests::input_without_any_node_is_rejected ... ok
+test plaintext::tests::omits_the_count_annotation_when_all_children_are_summarized ... FAILED
+test plaintext::tests::parses_a_bidirectional_arrow ... ok
+test plaintext::tests::parses_a_nested_tree ... ok
+test plaintext::tests::parses_a_reference_id ... ok
+test plaintext::tests::parses_a_style_and_a_reference_id_together ... ok
+test plaintext::tests::parses_a_style_block ... ok
+test plaintext::tests::parses_a_summary_with_an_explicit_count ... ok
+test plaintext::tests::parses_a_summary_without_a_count ... ok
+test plaintext::tests::parses_a_unidirectional_arrow_with_control_points ... ok
+test plaintext::tests::parses_the_example_of_the_javascript_implementation ... ok
+test plaintext::tests::round_trips_a_document_with_arrows_and_summaries ... ok
+test plaintext::tests::round_trips_a_plaintext_document ... ok
+test plaintext::tests::the_arrow_metadata_carries_the_parent_and_the_index ... ok
+test plaintext::tests::the_dash_marker_is_optional ... ok
+test plaintext::tests::the_indentation_is_counted_in_characters ... ok
+test plaintext::tests::unescapes_the_escape_sequences_of_a_topic ... ok
+test plaintext::tests::uses_the_given_root_name_for_the_synthetic_root ... ok
+test plaintext::tests::wraps_several_top_level_nodes_into_a_synthetic_root ... ok
+test plaintext::tests::writes_a_summary_line_with_the_count_annotation ... ok
+test plaintext::tests::writes_an_arrow_line_with_the_reference_ids ... FAILED
+test plaintext::tests::writes_the_plaintext_back_with_two_space_indentation ... ok
+test plaintext::tests::writes_the_style_and_the_reference_id_back ... ok
+
+failures:
+
+---- object_manipulation::tests::move_node_can_promote_a_node_to_a_sibling_of_its_parent stdout ----
+
+thread 'object_manipulation::tests::move_node_can_promote_a_node_to_a_sibling_of_its_parent' (460576) panicked at src\object_manipulation.rs:482:9:
+assertion `left == right` failed
+  left: ["a", "a1", "b"]
+ right: ["a", "a1"]
+
+---- model::tests::node_obj_serializes_with_mind_elixir_field_names stdout ----
+
+thread 'model::tests::node_obj_serializes_with_mind_elixir_field_names' (479896) panicked at src\model.rs:398:9:
+assertion `left == right` failed
+  left: "{\"topic\":\"Root\",\"id\":\"root-id\",\"children\":[{\"topic\":\"Child\",\"id\":\"child-id\"}],\"hyperLink\":\"https://example.com\",\"expanded\":true,\"direction\":1,\"branchColor\":\"#fff\",\"dangerouslySetInnerHTML\":\"<b>x</b>\"}"
+ right: "{\"topic\":\"Root\",\"id\":\"root-id\",\"children\":[{\"topic\":\"Child\",\"id\":\"child-id\"}],\"expanded\":true,\"direction\":1,\"hyperLink\":\"https://example.com\",\"branchColor\":\"#fff\",\"dangerouslySetInnerHTML\":\"<b>x</b>\"}"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- object_manipulation::tests::move_node_clears_the_direction_when_the_target_is_deeper stdout ----
+
+thread 'object_manipulation::tests::move_node_clears_the_direction_when_the_target_is_deeper' (478240) panicked at src\object_manipulation.rs:457:83:
+index out of bounds: the len is 1 but the index is 1
+
+---- object_manipulation::tests::move_node_keeps_the_direction_when_the_moved_node_has_none stdout ----
+
+thread 'object_manipulation::tests::move_node_keeps_the_direction_when_the_moved_node_has_none' (476632) panicked at src\object_manipulation.rs:465:83:
+index out of bounds: the len is 1 but the index is 1
+
+---- plaintext::tests::omits_the_count_annotation_when_all_children_are_summarized stdout ----
+
+thread 'plaintext::tests::omits_the_count_annotation_when_all_children_are_summarized' (478536) panicked at src\plaintext.rs:1279:9:
+assertion `left == right` failed
+  left: "- Root\n  - A\n  - B\n  - }Summary\n"
+ right: "- Root\n  - A\n  - B\n  - } Summary\n"
+
+---- plaintext::tests::writes_an_arrow_line_with_the_reference_ids stdout ----
+
+thread 'plaintext::tests::writes_an_arrow_line_with_the_reference_ids' (427412) panicked at src\plaintext.rs:1264:9:
+assertion `left == right` failed
+  left: "- Root\n  - A [^a]\n  - B [^b]\n- > [^a] <-Link-> [^b]\n"
+ right: "- A [^a]\n- B [^b]\n- > [^a] <-Link-> [^b]\n"
+
+
+failures:
+    model::tests::node_obj_serializes_with_mind_elixir_field_names
+    object_manipulation::tests::move_node_can_promote_a_node_to_a_sibling_of_its_parent
+    object_manipulation::tests::move_node_clears_the_direction_when_the_target_is_deeper
+    object_manipulation::tests::move_node_keeps_the_direction_when_the_moved_node_has_none
+    plaintext::tests::omits_the_count_annotation_when_all_children_are_summarized
+    plaintext::tests::writes_an_arrow_line_with_the_reference_ids
+
+test result: FAILED. 54 passed; 6 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `--lib`
+TEST_EXIT=101
+=== cargo build --offline --release ===
+warning: failed to save last-use data
+This may prevent cargo from accurately tracking what is being used in its global cache. This information is used for automatically removing unused data in the cache.
+
+file is not a database
+
+Caused by:
+  Error code 26: file is not a database
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling serde_core v1.0.229
+   Compiling zmij v1.0.23
+   Compiling serde v1.0.229
+   Compiling serde_json v1.0.157
+   Compiling memchr v2.8.4
+   Compiling itoa v1.0.19
+   Compiling syn v3.0.10
+   Compiling serde_derive v1.0.229
+   Compiling flux-mind-core v0.1.0 (F:\soft\00selfmade\FluxMindmap\crates\flux-mind-core)
+    Finished `release` profile [optimized] target(s) in 32.23s
+BUILD_EXIT=0
+=== cargo fmt --check ===
+文件或目录损坏且无法读取。 (os error 1392)
+This utility formats all bin and lib files of the current crate using rustfmt.
+
+Usage: cargo fmt [OPTIONS] [-- <rustfmt_options>...]
+
+Arguments:
+  [rustfmt_options]...  Options passed to rustfmt
+
+Options:
+  -q, --quiet
+          No output printed to stdout
+  -v, --verbose
+          Use verbose output
+      --version
+          Print rustfmt version and exit
+  -p, --package <package>...
+          Specify package to format
+      --manifest-path <manifest-path>
+          Specify path to Cargo.toml
+      --message-format <message-format>
+          Specify message-format: short|json|human
+      --all
+          Format all packages, and also their local path-based dependencies
+      --check
+          Run rustfmt in check mode
+  -h, --help
+          Print help
+
+FMT_EXIT=1
+=== cargo clippy --all-targets ===
+warning: failed to save last-use data
+This may prevent cargo from accurately tracking what is being used in its global cache. This information is used for automatically removing unused data in the cache.
+
+file is not a database
+
+Caused by:
+  Error code 26: file is not a database
+    Checking itoa v1.0.19
+    Checking memchr v2.8.4
+    Checking serde_core v1.0.229
+    Checking zmij v1.0.23
+    Checking serde v1.0.229
+    Checking serde_json v1.0.157
+    Checking flux-mind-core v0.1.0 (F:\soft\00selfmade\FluxMindmap\crates\flux-mind-core)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 9.56s
+CLIPPY_EXIT=0
+=== DONE ===

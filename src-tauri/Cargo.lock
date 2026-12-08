@@ -780,9 +780,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "flux-mind-core"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "fluxmindmap"
 version = "0.1.0"
 dependencies = [
+ "flux-mind-core",
  "serde",
  "serde_json",
  "tauri",

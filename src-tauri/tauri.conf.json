@@ -56,7 +56,8 @@
       },
       "nsis": {
         "installerHooks": "nsis-hooks.nsh",
-        "template": "nsis-template.nsi"
+        "template": "nsis-template.nsi",
+        "installMode": "perMachine"
       }
     }
   }

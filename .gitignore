@@ -21,3 +21,9 @@ reports/tmp-m4-*
 
 # M5 acceptance scratch files (written by reports/m5-install-verify.ps1)
 reports/tmp-m5-*
+
+# M6 acceptance scratch files (written by reports/m6-install-verify.ps1)
+reports/tmp-m6-*
+
+# Rust data-core crate build output (stage 2 / crates/flux-mind-core)
+crates/*/target/
