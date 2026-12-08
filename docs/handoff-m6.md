@@ -291,6 +291,10 @@ FluxMindmap = 一个 Windows 桌面版思维导图应用。
 
 ```
 分支：main
+本轮提交：47bf692f9ec000559324abb60d5dfb8d61881ed2
+        「M6: installMode 改 perMachine + 未签名交付裁决 + 阶段二 Rust 核心接入 Tauri command 通路」
+        25 files changed, 4413 insertions(+), 101 deletions(-)
+推送结果：✅ 已推送 origin/main（8d4bb0c..47bf692）；ls-remote 回读 refs/heads/main = 47bf692…（与本地 HEAD 一致）
 推送方式（本机唯一可行写法）：git -C <repo> -c http.sslBackend=openssl push origin main
                       —— schannel 后端经代理必失败、直连必挂死，见 §6 坑 17
 推送核验：git -C <repo> -c http.sslBackend=openssl ls-remote origin refs/heads/main
