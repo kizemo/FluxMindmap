@@ -15,3 +15,6 @@ reports/tmp-m2-*.json
 
 # M3 acceptance scratch files (written by reports/cdp-verify-m3.cjs / probe-startup-arg.ps1)
 reports/tmp-m3-*
+
+# M4 acceptance scratch files (written by reports/m4-install-verify.ps1)
+reports/tmp-m4-*

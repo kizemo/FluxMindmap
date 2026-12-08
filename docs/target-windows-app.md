@@ -120,22 +120,24 @@
 
 ### 阶段一 · 能用的桌面版（约 1.5 周）
 
-| 里程碑 | 内容 | 人日 |
-|---|---|---:|
-| M0 | 环境：cargo 进 PATH、Tauri CLI、跑通空壳 | 0.5 |
-| M1 | Tauri 壳 + mind-elixir 能在 WebView2 里跑起来、能拖能编辑 | 2.0 |
-| M2 | 文件读写 + 原生菜单 + 自动保存 + 最近文件 | 2.0 |
-| M3 | 导出 + 图片粘贴/拖入 + 文件关联 | 2.0 |
-| M4 | 打包、安装、签名前检查、真机验收 | 1.0 |
-| | **合计** | **~7.5 人日** |
+| 里程碑 | 内容 | 人日 | 状态 |
+|---|---|---:|---|
+| M0 | 环境：cargo 进 PATH、Tauri CLI、跑通空壳 | 0.5 | ✅ 已完成 |
+| M1 | Tauri 壳 + mind-elixir 能在 WebView2 里跑起来、能拖能编辑 | 2.0 | ✅ 已完成 |
+| M2 | 文件读写 + 原生菜单 + 自动保存 + 最近文件 | 2.0 | ✅ 已完成 |
+| M3 | 导出 + 图片粘贴/拖入 + 文件关联 | 2.0 | ✅ 已完成 |
+| M4 | 打包、安装、签名前检查、真机验收 | 1.0 | ✅ 已完成（2026-12-08） |
+| | **合计** | **~7.5 人日** | **v0.1 可交付** |
 
 **M4 结束 = 可以交付的 v0.1**（一个真正装在 Windows 上的思维导图应用）
 
-> 进度（2026-12-08）：M1 / M2 / M3 已完成，各自留有验收记录——`docs/m1-acceptance.md`、
-> `docs/m2-acceptance.md`、`docs/m3-acceptance.md`。M4 未开始。
-> M3 的 `.fmm` **注册表关联**因 NSIS 安装包未能在本机构建（联网拉 NSIS 与 WebView2
-> bootstrapper 反复挂成 0 字节 `.partial`）而**未做真机验证**，只验了「命令行传入 `.fmm`
-> → 应用启动后自动打开」这一段。
+> 进度（2026-12-08）：**M0–M4 全部完成**，阶段一收口，各自留有验收记录——
+> `docs/m1-acceptance.md`、`docs/m2-acceptance.md`、`docs/m3-acceptance.md`、`docs/m4-acceptance.md`。
+> M3 遗留的「`.fmm` 注册表关联真机验证」已在 M4 补齐：NSIS 安装包构建成功，
+> 安装 / 快捷方式 / 注册表关联 / **双击 `.fmm` 真被打开** / 卸载 / 重装九项真机验收全通过，
+> 读数 `reports/m4-install-verify.jsonl`。
+> 签名前检查见 `docs/m4-presigning-checklist.md`——**唯一硬阻塞是本机没有代码签名证书**
+> （当前交付的是未签名包，SmartScreen 会提示「未知发布者」）。
 
 ### 阶段二 · Rust 数据核心（约 2.5 周，可选）
 
@@ -171,7 +173,7 @@
 - 工期为单人估算，不含「功能添加」这个开放范围
 - WebView2 运行时在本机**已确认存在**（pv 158.0.4370.61）
 - rust-anything 5.2.0 **已在本机项目内装好并跑通** `--version` / `--help`（见 §9）；但它除 `--version` / `--help` 之外各子命令的**实际行为**仍来自 README 与命令自述，未在 mind-elixir 上实跑过任何一次
-- M1 **未做 NSIS 安装包**：打包需联网下载 NSIS 与 WebView2 bootstrapper，本机对 CDN 长连接不稳；当前交付物是免安装 exe
+- ~~M1 **未做 NSIS 安装包**：打包需联网下载 NSIS 与 WebView2 bootstrapper，本机对 CDN 长连接不稳；当前交付物是免安装 exe~~ → **已补齐（M4）**：NSIS 安装包已构建并通过九项真机安装验收，见 `docs\m4-acceptance.md`。做法与 M1 当时不同：不再联网拉 NSIS 3.13（GitHub 直连只有 ~15 KB/s），而是把 Tauri CLI **降到 2.12.0** 去用本机缓存的 NSIS 3.11，**不覆盖共享缓存**，打包全程零下载
 
 ---
 
@@ -269,3 +271,33 @@ M2 = **文件读写 + 原生菜单 + 自动保存 + 最近文件**（计划 2.0 
   父窗口菜单拿不到 `WM_KEYDOWN`，WebView2 还会吞 Ctrl+N）→ 快捷键在前端 `keydown` 里再接一遍。
 - **未做**：真人手点系统对话框、关闭前未保存提示、NSIS 安装包、大导图性能。
 - 完整记录：`docs\m2-acceptance.md`；交接台账：`docs\handoff-m2.md`。
+
+## 12. M4 收口（2026-12-08 已完成）
+
+M4 = **打包、安装、签名前检查、真机验收**（计划 1.0 人日）。
+
+- **结论：通过 —— 唯一硬阻塞是代码签名证书。** 产物
+  `src-tauri\target\release\bundle\nsis\FluxMindmap_0.1.0_x64-setup.exe`
+  （1,298,696 B，SHA256 `F8B5B902…D96CD`），装到 `%LOCALAPPDATA%\FluxMindmap`，
+  currentUser 模式，**无 UAC 弹窗**。
+- **验收方式**：九项真机安装验收（`reports\m4-install-verify.ps1` → `reports\m4-install-verify.jsonl`），
+  跑了**两条起始状态**（干净机 / 已在安装态上再装）**各 9/9 全过**；
+  另用 `reports\capture-m4-installed.ps1` 对**安装后的 exe** 抓窗口像素，
+  以「带 `.fmm` 启动参数 vs 不带」的**画布哈希对比**证明文件内容真的被渲染。
+- **M3 遗留项闭环**：**双击 `.fmm` 真能用 FluxMindmap 打开** —— 进程来自安装目录 exe，
+  窗口标题 `tmp-m4-open.fmm — FluxMindmap`，画面上根节点「M4 Install Probe」+ 两个子节点可见。
+- **挖出并修掉两个真缺陷**：
+  1. **卸载后 `.fmm` 注册表键残留** —— 上游 `APP_UNASSOCIATE` 只删 progid 键、只还原扩展名默认值，
+     **从不删扩展名键**；用 `src-tauri\nsis-hooks.nsh` 的 `NSIS_HOOK_POSTUNINSTALL` 补刀
+     （必须挂 POSTUNINSTALL，晚于 APP_UNASSOCIATE，否则键会被重建）。
+  2. **钩子第一版状态依赖** —— 判据只看「备份值是否为空」，「装→卸→装→卸」时备份值是上一个安装留下的
+     `FluxMindmap Map`，被误判成「别人的关联」⇒ 键残留（真机复现：`uninstall` 判红）；
+     改为判 **APP_UNASSOCIATE 还原后的默认值**。
+- **打包环境的关键决定**：**不覆盖共享 NSIS 缓存**（本机是 3.11，同机别的项目在用），
+  把 `@tauri-apps/cli` **降到 2.12.0** 去用缓存的 3.11（2.13 要 3.13，GitHub 直连实测只有 ~15 KB/s），
+  打包**全程零下载**。
+- **交付版洁净度**：安装版**不监听 9222**；`dist` 里 0 命中开发机绝对路径；版本号四处一致；包内无 `.pdb`。
+- **未做**：代码签名（**无证书**）、CDP 功能回归未在安装版上跑（本机 `WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS` 对 WebView2 158 无效）、
+  多机 / 多版本 Windows 矩阵、离线安装、真人手点系统对话框、高 DPI 多显示器、大导图性能、
+  单实例、依赖漏洞扫描、第三方声明、git tag / GitHub Release。
+- 完整记录：`docs\m4-acceptance.md`；签名前清单：`docs\m4-presigning-checklist.md`；交接台账：`docs\handoff-m4.md`。
