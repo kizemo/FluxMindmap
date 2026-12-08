@@ -143,27 +143,35 @@ FluxMindmap = 一个 Windows 桌面版思维导图应用。
     注册表键删除用 `reg.exe delete 'HKCU\…' /f`。
 11. **PrintWindow 抓屏要按 `GetDpiForWindow` 换算位图尺寸**（本机 DPI 168 / scale 1.75，
     逻辑 477×391 → 位图 835×684），否则只截到窗口左上角一块。
+12. **本机 `git push` 必须显式换 openssl 后端**：用户全局配的 `http.sslBackend=schannel`
+    经本地代理 `127.0.0.1:7897`（verge-mihomo）握手必失败
+    （`schannel: failed to receive handshake, SSL/TLS connection failed`，退出码 128）；
+    加 `-c http.sslBackend=openssl` 后一次成功（TLSv1.3，证书校验 0）。
+    而**直连**（`-c http.proxy= -c https.proxy=`）反而在 connect 阶段挂死。
+    ⇒ 标准写法：`git -C <repo> -c http.sslBackend=openssl push origin main`；
+    回读远端同理加 `-c http.sslBackend=openssl ls-remote`。
+    证据：`reports/git-push-debug.log`（`GIT_CURL_VERBOSE=1` 抓的 CONNECT/TLS/POST 全过程）。
 
 **沿用**：
 
-12. **本机 `WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS` 对 WebView2 158 不生效**；
+13. **本机 `WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS` 对 WebView2 158 不生效**；
     要开 CDP 调试端口只能改 `tauri.conf.json` 加 `additionalBrowserArgs` 重新构建，
     而重新构建出来的二进制与交付包内那份**字节不同** ⇒ 等于拿另一个文件在验收。
     ⇒ 用「真实安装件 + PrintWindow 像素 + 画布哈希对比」取证。
-13. **包内 exe ≠ `target\release\fluxmindmap.exe`**（字节数相同、内容不同）。
+14. **包内 exe ≠ `target\release\fluxmindmap.exe`**（字节数相同、内容不同）。
     判定交付物一致性只能拿**包内 payload** 比（7-Zip 抠出来求哈希）。
-14. **NSIS 钩子必须挂 `POSTUNINSTALL`**（挂 `PREUNINSTALL` 的话，后面的 `APP_UNASSOCIATE` 会把键又建回来）。
-15. **卸载钩子的判据要看「还原后的默认值」，不能只看「备份值」**（M4 坑，见 `docs\handoff-m4.md` §3）。
-16. **夹具别写 `style.color`**（Latte 主题根节点是深底白字）。
-17. **`cdp-eval.cjs` 会对返回值再 `JSON.stringify` 一次**，CDP 表达式必须返回对象。
-18. **PowerShell 里的 `Remove-Item` 被本机硬安全策略拦**；`foreach (...) { } | Out-File` 是语法错（语句不能直接接管道）。
-19. **cargo 没有 rustup shim**：每个新 shell 都要设 `CARGO_HOME=C:\Users\Duanyi\.cargo`、
+15. **NSIS 钩子必须挂 `POSTUNINSTALL`**（挂 `PREUNINSTALL` 的话，后面的 `APP_UNASSOCIATE` 会把键又建回来）。
+16. **卸载钩子的判据要看「还原后的默认值」，不能只看「备份值」**（M4 坑，见 `docs\handoff-m4.md` §3）。
+17. **夹具别写 `style.color`**（Latte 主题根节点是深底白字）。
+18. **`cdp-eval.cjs` 会对返回值再 `JSON.stringify` 一次**，CDP 表达式必须返回对象。
+19. **PowerShell 里的 `Remove-Item` 被本机硬安全策略拦**；`foreach (...) { } | Out-File` 是语法错（语句不能直接接管道）。
+20. **cargo 没有 rustup shim**：每个新 shell 都要设 `CARGO_HOME=C:\Users\Duanyi\.cargo`、
     `RUSTUP_HOME=C:\Users\Duanyi\.rustup`，并把
     `C:\Users\Duanyi\.rustup\toolchains\stable-x86_64-pc-windows-msvc\bin` **前置**进 PATH。
     全局 `C:\Users\Duanyi\.cargo\bin\tauri.exe` **已损坏**，Tauri CLI 一律走 `pnpm exec tauri`。
     cargo 的 `failed to save last-use data / file is not a database` 是缓存告警，不影响构建。
-20. **别用 `Set-Location` 进目录**（会被安全策略拦）；用 `git -C` / `pnpm -C` / `cargo --manifest-path`。
-21. **NSIS 缓存是共享的**：`%LOCALAPPDATA%\tauri\NSIS`（本机 = 3.11）。改版本前先想清楚会不会顶掉别人的。
+21. **别用 `Set-Location` 进目录**（会被安全策略拦）；用 `git -C` / `pnpm -C` / `cargo --manifest-path`。
+22. **NSIS 缓存是共享的**：`%LOCALAPPDATA%\tauri\NSIS`（本机 = 3.11）。改版本前先想清楚会不会顶掉别人的。
 
 ## 7. 已验证 / 推断 / 未验证
 
@@ -230,12 +238,16 @@ FluxMindmap = 一个 Windows 桌面版思维导图应用。
 
 ```
 分支：main
-远端：origin/main —— M1–M4 均已推送；M5 轮的改动在本轮收口提交后推送
-推送核验（实测口径）：`git ls-remote origin refs/heads/main` 返回的 sha 与本地 HEAD 一致；
+远端：origin/main —— M1–M5 均已推送；本轮收口时 origin/main == 本地 HEAD（`0  0`）
+推送方式（本机唯一可行写法）：`git -C <repo> -c http.sslBackend=openssl push origin main`
+                      —— schannel 后端经代理必失败、直连必挂死，见 §6 坑 12
+推送核验（实测口径）：`git -C <repo> -c http.sslBackend=openssl ls-remote origin refs/heads/main`
+                      返回的 sha 与本地 HEAD 一致；
                       `git rev-list --left-right --count origin/main...main` = `0  0`
                       —— 远端 head 具体 sha 以 `git ls-remote` 实时回读为准，不在本文件写死
                       （会随本文件自身提交而变）
 本轮改动文件：
+  A reports/git-push-debug.log               —— git push 的 GIT_CURL_VERBOSE 全过程取证
   M .gitignore                          —— 忽略 reports/tmp-m5-*
   M src-tauri/tauri.conf.json            —— 加 bundle.licenseFile / bundle.resources / nsis.template / webviewInstallMode
   A src-tauri/nsis-template.nsi          —— 自定义 NSIS 模板（上游 + INSTALLDIR 补丁）
