@@ -1,0 +1,23 @@
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  font-family: system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+}
+
+/* mind-elixir measures this element, so it must have a real box. The
+   constructor overwrites inline `position` to `relative`, so size it with
+   explicit viewport units instead of relying on `inset: 0`. */
+#map {
+  width: 100vw;
+  height: 100vh;
+}
+
+/* The desktop shell owns the title bar area; keep the canvas from inheriting
+   the browser-style text cursor when dragging around. */
+body {
+  cursor: default;
+  user-select: none;
+}

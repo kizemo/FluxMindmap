@@ -1,0 +1,18 @@
+{
+  "name": "fluxmindmap",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "FluxMindmap - a desktop mind map application",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2",
+    "typescript": "^5.9.3",
+    "vite": "^8.2.0"
+  }
+}

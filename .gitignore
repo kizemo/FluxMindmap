@@ -1,0 +1,11 @@
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/schemas/
+*.local
+.DS_Store
+Thumbs.db
+
+# local tooling: 42 MB binary, rebuilt per-machine, never shipped
+tools/ra/bin/
+tools/ra/_npm/

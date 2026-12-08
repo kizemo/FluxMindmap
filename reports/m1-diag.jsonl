@@ -1,0 +1,11 @@
+{"step":"state0","data":{"inner":[1280,821],"contOff":[1280,821],"contRect":[0,0,1280,821.1],"transform":"translate3d(-145.5px, 125px, 0px) scale(1)","origin":"785.5px 50%","scale":1,"ptState":0,"panMoved":false,"selBtn":0,"editable":true}}
+{"step":"blank-target","data":"DIV.map-container"}
+{"step":"after-left-drag","data":{"inner":[1280,821],"contOff":[1280,821],"contRect":[0,0,1280,821.1],"transform":"translate3d(-145.5px, 82px, 0px) scale(1)","origin":"785.5px 50%","scale":1,"ptState":0,"panMoved":false,"selBtn":0,"editable":true}}
+{"step":"after-right-drag","data":{"inner":[1280,821],"contOff":[1280,821],"contRect":[0,0,1280,821.1],"transform":"translate3d(-25.5px, 22px, 0px) scale(1)","origin":"785.5px 50%","scale":1,"ptState":0,"panMoved":true,"selBtn":0,"editable":true}}
+{"step":"dblclick-target","data":{"found":true,"rect":[395.0535888671875,193.2857208251953,176.50001525878906,39.42857360839844],"text":"M1 验收 · 四件事","hit":"DIV.me-tpc"}}
+{"step":"editor-state","data":[{"tag":"DIV","cls":"","ce":"plaintext-only","text":"M1 验收 · 四件事"}]}
+{"step":"after-edit","data":{"text":"M1 验收（改）","eds":0}}
+{"step":"expander","data":{"found":true,"rect":[398.3750305175781,204.00001525878906,18,18],"cls":"me-epd minus","hit":"DIV.me-epd minus","kids":3}}
+{"step":"collapsed","data":{"cls":"me-epd","wrapperKids":2,"kidsDisplay":"block","subCount":13}}
+{"step":"errors","count":0,"sample":[]}
+{"step":"done","ok":true}

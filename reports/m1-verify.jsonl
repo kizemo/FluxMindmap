@@ -1,0 +1,6 @@
+{"item":"1-导图已渲染","pass":true,"detail":"根节点=\"FluxMindmap\" 节点数=17 视口=1280,821"}
+{"item":"2-导图居中","pass":true,"detail":"根节点中心=(640.1,410.5) 容器中心=(640.0,410.6) 偏差=(0.1,0.1)"}
+{"item":"3-左键拖动平移","pass":true,"detail":"位移=(120.0,-60.0) 期望=(120,-60) 变换 translate3d(-145.5px, 125px, 0px) scale(1) -> translate3d(-25.5px, 65px, 0px) scale(1)"}
+{"item":"4-双击改字","pass":true,"detail":"编辑器元素数=1 原=\"M1 验收 · 四件事\" 现=\"M1 验收已改\""}
+{"item":"5-折叠展开","pass":true,"detail":"折叠前 kids=3 total=17 -> 折叠后 kids=2 total=13 -> 展开后 kids=3 total=17"}
+{"summary":true,"total":5,"failed":0}

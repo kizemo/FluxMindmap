@@ -1,0 +1,4 @@
+{"step":"baseline","data":{"transform":"translate3d(-145.5px, 125px, 0px) scale(1)","rootText":"FluxMindmap","rootRect":[526.5535888671875,383.0714416503906,227.12501525878906,54.857147216796875]}}
+{"step":"drag","before":"translate3d(-145.5px, 125px, 0px) scale(1)","after":"translate3d(-145.5px, 86px, 0px) scale(1)","changed":true}
+{"step":"dblclick-editor","data":{"active":"DIV.map-container","editor":null,"rootText":"FluxMindmap"}}
+{"step":"error","message":"TypeError: Converting circular structure to JSON\n    --> starting at object with constructor 'Object'\n    |     property 'children' -> object with constructor 'Array'\n    |     index 0 -> object with constructor 'Object'\n    --- property 'parent' closes the circle\n    at JSON.stringify (<anonymous>)\n    at <anonymous>:3:40\n    at <anonymous>:5:7"}
