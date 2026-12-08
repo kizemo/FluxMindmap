@@ -29,6 +29,10 @@
   "bundle": {
     "active": true,
     "targets": ["nsis"],
+    "licenseFile": "../LICENSE",
+    "resources": {
+      "../THIRD-PARTY-NOTICES.txt": "THIRD-PARTY-NOTICES.txt"
+    },
     "fileAssociations": [
       {
         "ext": ["fmm"],
@@ -46,8 +50,13 @@
       "icons/icon.ico"
     ],
     "windows": {
+      "webviewInstallMode": {
+        "type": "embedBootstrapper",
+        "silent": true
+      },
       "nsis": {
-        "installerHooks": "nsis-hooks.nsh"
+        "installerHooks": "nsis-hooks.nsh",
+        "template": "nsis-template.nsi"
       }
     }
   }

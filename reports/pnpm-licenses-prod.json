@@ -1,0 +1,29 @@
+{
+  "Apache-2.0 OR MIT": [
+    {
+      "name": "@tauri-apps/api",
+      "versions": [
+        "2.13.0"
+      ],
+      "paths": [
+        "F:\\soft\\00selfmade\\FluxMindmap\\node_modules\\.pnpm\\@tauri-apps+api@2.13.0\\node_modules\\@tauri-apps/api"
+      ],
+      "license": "Apache-2.0 OR MIT",
+      "homepage": "https://github.com/tauri-apps/tauri#readme",
+      "description": "Tauri API definitions"
+    }
+  ],
+  "MIT OR Apache-2.0": [
+    {
+      "name": "@tauri-apps/plugin-dialog",
+      "versions": [
+        "2.9.0"
+      ],
+      "paths": [
+        "F:\\soft\\00selfmade\\FluxMindmap\\node_modules\\.pnpm\\@tauri-apps+plugin-dialog@2.9.0\\node_modules\\@tauri-apps/plugin-dialog"
+      ],
+      "license": "MIT OR Apache-2.0",
+      "homepage": "https://github.com/tauri-apps/plugins-workspace#readme"
+    }
+  ]
+}

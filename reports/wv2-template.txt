@@ -1,0 +1,48 @@
+39: !define WEBVIEW2APPGUID "{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}"
+62: !define INSTALLWEBVIEW2MODE "{{install_webview2_mode}}"
+63: !define WEBVIEW2INSTALLERARGS "{{webview2_installer_args}}"
+64: !define WEBVIEW2BOOTSTRAPPERPATH "{{webview2_bootstrapper_path}}"
+65: !define WEBVIEW2INSTALLERPATH "{{webview2_installer_path}}"
+66: !define MINIMUMWEBVIEW2VERSION "{{minimum_webview2_version}}"
+542: Section WebView2
+543: ; Check if Webview2 is already installed and skip this section
+545: ReadRegStr $4 HKLM "SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\${WEBVIEW2APPGUID}" "pv"
+547: ReadRegStr $4 HKLM "SOFTWARE\Microsoft\EdgeUpdate\Clients\${WEBVIEW2APPGUID}" "pv"
+550: ReadRegStr $4 HKCU "SOFTWARE\Microsoft\EdgeUpdate\Clients\${WEBVIEW2APPGUID}" "pv"
+554: ; Webview2 installation
+558: !if "${INSTALLWEBVIEW2MODE}" == "downloadBootstrapper"
+559: Delete "$TEMP\MicrosoftEdgeWebview2Setup.exe"
+560: DetailPrint "$(webview2Downloading)"
+561: NSISdl::download "https://go.microsoft.com/fwlink/p/?LinkId=2124703" "$TEMP\MicrosoftEdgeWebview2Setup.exe"
+564: DetailPrint "$(webview2DownloadSuccess)"
+566: DetailPrint "$(webview2DownloadError)"
+567: Abort "$(webview2AbortError)"
+569: StrCpy $6 "$TEMP\MicrosoftEdgeWebview2Setup.exe"
+570: Goto install_webview2
+573: !if "${INSTALLWEBVIEW2MODE}" == "embedBootstrapper"
+574: Delete "$TEMP\MicrosoftEdgeWebview2Setup.exe"
+575: File "/oname=$TEMP\MicrosoftEdgeWebview2Setup.exe" "${WEBVIEW2BOOTSTRAPPERPATH}"
+576: DetailPrint "$(installingWebview2)"
+577: StrCpy $6 "$TEMP\MicrosoftEdgeWebview2Setup.exe"
+578: Goto install_webview2
+581: !if "${INSTALLWEBVIEW2MODE}" == "offlineInstaller"
+582: Delete "$TEMP\MicrosoftEdgeWebView2RuntimeInstaller.exe"
+583: File "/oname=$TEMP\MicrosoftEdgeWebView2RuntimeInstaller.exe" "${WEBVIEW2INSTALLERPATH}"
+584: DetailPrint "$(installingWebview2)"
+585: StrCpy $6 "$TEMP\MicrosoftEdgeWebView2RuntimeInstaller.exe"
+586: Goto install_webview2
+589: Goto webview2_done
+591: install_webview2:
+592: DetailPrint "$(installingWebview2)"
+593: ; $6 holds the path to the webview2 installer
+594: ExecWait "$6 ${WEBVIEW2INSTALLERARGS} /install" $1
+596: DetailPrint "$(webview2InstallSuccess)"
+598: DetailPrint "$(webview2InstallError)"
+599: Abort "$(webview2AbortError)"
+601: webview2_done:
+604: !if "${MINIMUMWEBVIEW2VERSION}" != ""
+605: ${VersionCompare} "${MINIMUMWEBVIEW2VERSION}" "$4" $R0
+608: DetailPrint "$(installingWebview2)"
+620: ExecWait `"$R1" /install appguid=${WEBVIEW2APPGUID}&needsadmin=true` $1
+622: DetailPrint "$(webview2InstallSuccess)"
+624: MessageBox MB_ICONEXCLAMATION|MB_ABORTRETRYIGNORE "$(webview2InstallError)" IDIGNORE ignore IDRETRY update_webview

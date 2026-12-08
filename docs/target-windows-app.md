@@ -127,15 +127,21 @@
 | M2 | 文件读写 + 原生菜单 + 自动保存 + 最近文件 | 2.0 | ✅ 已完成 |
 | M3 | 导出 + 图片粘贴/拖入 + 文件关联 | 2.0 | ✅ 已完成 |
 | M4 | 打包、安装、签名前检查、真机验收 | 1.0 | ✅ 已完成（2026-12-08） |
-| | **合计** | **~7.5 人日** | **v0.1 可交付** |
+| M5 | 安装路径策略（默认 D 盘）+ 签名前清单未覆盖项补齐 | 1.0 | ✅ 已完成（2026-12-08） |
+| | **合计** | **~8.5 人日** | **v0.1 可交付** |
 
 **M4 结束 = 可以交付的 v0.1**（一个真正装在 Windows 上的思维导图应用）
 
-> 进度（2026-12-08）：**M0–M4 全部完成**，阶段一收口，各自留有验收记录——
-> `docs/m1-acceptance.md`、`docs/m2-acceptance.md`、`docs/m3-acceptance.md`、`docs/m4-acceptance.md`。
+> 进度（2026-12-08）：**M0–M5 全部完成**，阶段一收口，各自留有验收记录——
+> `docs/m1-acceptance.md`、`docs/m2-acceptance.md`、`docs/m3-acceptance.md`、`docs/m4-acceptance.md`、
+> `docs/m5-acceptance.md`。
 > M3 遗留的「`.fmm` 注册表关联真机验证」已在 M4 补齐：NSIS 安装包构建成功，
 > 安装 / 快捷方式 / 注册表关联 / **双击 `.fmm` 真被打开** / 卸载 / 重装九项真机验收全通过，
 > 读数 `reports/m4-install-verify.jsonl`。
+> M5 补齐了签名前清单的未覆盖项（第三方声明随程序安装、npm 与 Rust 依赖树漏洞扫描均 0、
+> WebView2 走 `embedBootstrapper`），并把**默认安装路径**改成
+> `D:\Program Files\fluxmindmap`（D 盘不存在则 C 盘；目录自动新建；**已安装则原地覆盖**），
+> 十三项真机验收全通过，读数 `reports/m5-install-verify.jsonl`。
 > 签名前检查见 `docs/m4-presigning-checklist.md`——**唯一硬阻塞是本机没有代码签名证书**
 > （当前交付的是未签名包，SmartScreen 会提示「未知发布者」）。
 
@@ -301,3 +307,34 @@ M4 = **打包、安装、签名前检查、真机验收**（计划 1.0 人日）
   多机 / 多版本 Windows 矩阵、离线安装、真人手点系统对话框、高 DPI 多显示器、大导图性能、
   单实例、依赖漏洞扫描、第三方声明、git tag / GitHub Release。
 - 完整记录：`docs\m4-acceptance.md`；签名前清单：`docs\m4-presigning-checklist.md`；交接台账：`docs\handoff-m4.md`。
+
+## 13. M5 收口（2026-12-08 已完成）
+
+M5 = **安装路径策略 + 签名前清单未覆盖项补齐**（计划 1.0 人日）。
+
+- **结论：通过 —— 唯一硬阻塞仍是代码签名证书。** 产物
+  `src-tauri\target\release\bundle\nsis\FluxMindmap_0.1.0_x64-setup.exe`
+  （**3,059,638 B**，SHA256 `5B44C95F…B0819`，mtime 2026-12-08 21:59:30），
+  **默认装到 `D:\Program Files\fluxmindmap`**（D 盘不存在则 `C:\Program Files\fluxmindmap`，
+  目录自动新建；**原本已安装则覆盖安装在原路径、不搬家**）。
+- **验收方式**：**十三项**真机安装验收（`reports\m5-install-verify.ps1` → `reports\m5-install-verify.jsonl`，
+  `total=13, failed=0`），其中「已有安装」现场用 **M4 旧安装包备份**真装一次造出来（自造夹具，不是手写注册表）；
+  另有安装器三页**像素证据**（`reports\capture-m5-installer.ps1` → `reports\m5-installer-page*.png`）：
+  许可证页显示 MIT 全文、**目录页默认路径 = `D:\Program Files\fluxmindmap`**。
+- **改默认安装路径的唯一可行路 = 官方 `bundle.windows.nsis.template` 自定义模板**
+  （`src-tauri\nsis-template.nsi`）：`installerHooks` 改不了 `.onInit` 之前的行为，
+  而 NSIS **禁止宏重定义**（`SetContext`）与**禁止函数重定义**（`RestorePreviousInstallLocation`），两条路实测均退出码 1。
+  模板从**本地 Tauri CLI 原生模块二进制**里提取（上游 GitHub 上的 `template.nsi` 实测 404），
+  逐行 diff 上游 = **39 行，全部在 INSTALLDIR 一处 hunk + 4 行注释**。
+- **签名前清单 §11 的第 1/2/3 条已补齐**：
+  ① `THIRD-PARTY-NOTICES.txt`（**249,570 B / 4,609 行**）随程序安装到 `<installDir>`；
+  ② `pnpm audit`（npmjs 官方源）prod 与全量均 **0 漏洞**，Rust 侧 Windows 目标 **75 个 crate** 经 OSV API 查 **0 漏洞**
+  （`cargo audit` 因本机到 GitHub 直连被重置而不可用，已记录并用 OSV 替代）；
+  ③ WebView2 改 `embedBootstrapper`（已装 WebView2 的机器可完全离线安装）。
+- **一次误判已纠正**：曾以为 NSIS 的 `LicenseData` 是运行时指令、许可证页在用户机上会是空的，
+  两次 makensis 报错证明它**是编译期指令**（上游做法本来就对），改动全部回退——
+  最终模板相对上游只有 INSTALLDIR 一处 hunk。
+- **未做**：代码签名（**无证书**）、**无 D 盘机器的 C 盘回落分支未在真机上跑过**、
+  「无 WebView2 且无网」的整段安装未实测、多机 / 多版本 Windows 矩阵、
+  真人手点系统对话框、高 DPI 多显示器、大导图性能、单实例、git tag / GitHub Release。
+- 完整记录：`docs\m5-acceptance.md`；交接台账：`docs\handoff-m5.md`。

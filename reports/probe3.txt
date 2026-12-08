@@ -1,0 +1,21 @@
+=== drives ===
+DRIVE|C:|size=432203MB|free=85674MB
+DRIVE|D:|size=1520036MB|free=989273MB
+DRIVE|E:|size=1907729MB|free=1413110MB
+DRIVE|F:|size=441345MB|free=18365MB
+DRIVE|G:|size=512508MB|free=291075MB
+=== NSIS MUI_PAGE_LICENSE macro ===
+MUI2=C:\Users\Duanyi\AppData\Local\tauri\NSIS\Contrib\Modern UI 2\MUI2.nsh
+=== offline installer link (linkid=2124701) ===
+OFF2124701|code=PartialContent|len=5242880|ms=2302|final=https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/c9f98371-ad68-4ab8-b2d1-35c992a924bd/MicrosoftEdgeWebView2RuntimeInstallerX64.exe
+=== repo root files ===
+ROOT|.gitignore|478
+ROOT|index.html|298
+ROOT|LICENSE|1084
+ROOT|logo.png|695768
+ROOT|package.json|474
+ROOT|pnpm-lock.yaml|19645
+ROOT|README.md|3562
+ROOT|THIRD-PARTY-NOTICES.txt|249570
+ROOT|tsconfig.json|445
+ROOT|vite.config.ts|566

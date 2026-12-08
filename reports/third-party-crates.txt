@@ -1,0 +1,84 @@
+CRATES_TOTAL=411
+LIC|MIT OR Apache-2.0|162
+LIC|MIT|65
+LIC|UNKNOWN|55
+LIC|Apache-2.0 OR MIT|37
+LIC|Zlib OR Apache-2.0 OR MIT|18
+LIC|Unicode-3.0|18
+LIC|Unlicense OR MIT|12
+LIC|MIT/Apache-2.0|11
+LIC|MPL-2.0|5
+LIC|Apache-2.0/MIT|3
+LIC|Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT|3
+LIC|BSD-3-Clause OR MIT OR Apache-2.0|2
+LIC|MIT OR Zlib OR Apache-2.0|2
+LIC|Zlib|2
+LIC|Unlicense/MIT|2
+LIC|BSD-3-Clause|2
+LIC|MIT OR Apache-2.0 OR Zlib|2
+LIC|CC0-1.0 OR MIT-0 OR Apache-2.0|1
+LIC|BSD-3-Clause/MIT|1
+LIC|BSD-3-Clause AND MIT|1
+LIC|Apache-2.0 WITH LLVM-exception|1
+LIC|Apache-2.0 AND MIT|1
+LIC|Apache-2.0 / MIT|1
+LIC|Apache-2.0|1
+LIC|0BSD OR MIT OR Apache-2.0|1
+LIC|MIT OR Apache-2.0 OR LGPL-2.1-or-later|1
+LIC|(MIT OR Apache-2.0) AND Unicode-3.0|1
+NOREG|android_system_properties|0.1.7
+NOREG|atk|0.19.0
+NOREG|atk-sys|0.19.0
+NOREG|bumpalo|3.20.4
+NOREG|cairo-rs|0.22.11
+NOREG|cairo-sys-rs|0.22.9
+NOREG|cfg-expr|0.20.11
+NOREG|combine|4.6.9
+NOREG|fluxmindmap|0.1.0
+NOREG|gdk|0.19.0
+NOREG|gdk-pixbuf|0.22.11
+NOREG|gdk-pixbuf-sys|0.22.9
+NOREG|gdk-sys|0.19.0
+NOREG|gdkwayland-sys|0.19.0
+NOREG|gdkx11|0.19.0
+NOREG|gdkx11-sys|0.19.0
+NOREG|gio|0.22.11
+NOREG|gio-sys|0.22.11
+NOREG|glib|0.22.11
+NOREG|glib-macros|0.22.11
+NOREG|glib-sys|0.22.11
+NOREG|gtk|0.19.0
+NOREG|gtk-sys|0.19.0
+NOREG|gtk3-macros|0.19.0
+NOREG|hyper|1.13.1
+NOREG|ipnet|2.12.3
+NOREG|javascriptcore-rs|2.1.0
+NOREG|javascriptcore-rs-sys|2.1.0
+NOREG|jiff-static|0.2.46
+NOREG|jiff-static|1.1.0
+NOREG|js-sys|0.3.107
+NOREG|libappindicator|0.10.0
+NOREG|libappindicator-sys|0.10.0
+NOREG|libloading|0.9.1
+NOREG|link-section|0.19.4
+NOREG|objc2|0.6.5
+NOREG|pango|0.22.9
+NOREG|pango-sys|0.22.11
+NOREG|r-efi|7.2.0
+NOREG|soup3|0.9.0
+NOREG|soup3-sys|0.9.0
+NOREG|swift-rs|1.0.9
+NOREG|sync_wrapper|1.0.3
+NOREG|system-deps|7.0.8
+NOREG|system-deps|9.0.1
+NOREG|tokio-util|0.7.20
+NOREG|want|0.3.2
+NOREG|wasm-bindgen|0.2.130
+NOREG|wasm-bindgen-futures|0.4.80
+NOREG|wasm-bindgen-macro|0.2.130
+NOREG|wasm-bindgen-macro-support|0.2.130
+NOREG|wasm-bindgen-shared|0.2.130
+NOREG|web-sys|0.3.107
+NOREG|webkit2gtk|3.1.0
+NOREG|webkit2gtk-sys|3.1.0
+OSV_ERR=The request was canceled due to the configured HttpClient.Timeout of 90 seconds elapsing.

@@ -1,0 +1,2 @@
+bootstrapper_x64|status=|len=1048576|ms=1358
+offline_installer_x64|status=|len=-1|ms=854

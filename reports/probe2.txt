@@ -1,0 +1,27 @@
+=== cargo tree sanity ===
+TREE_LINES=733
+TREE|webview2-com|count=4
+TREE|tauri-runtime-wry|count=1
+TREE|serde_json|count=17
+TREE|tokio|count=1
+TREE|windows-core|count=8
+TREE|tauri-plugin-dialog|count=1
+TREE|tauri-plugin-dialog-sys|count=0
+TREE|objc2|count=0
+=== CLI binary: webview2 urls / cache names ===
+FWLINK|https://go.microsoft.com/fwlink/?linkid=2124701
+FWLINK|https://go.microsoft.com/fwlink/p/?LinkId=2124703
+FWLINK|https://go.microsoft.com/fwlink/p/?LinkId=2124703https
+WV2NAME|MicrosoftEdgeWebView2RuntimeInstaller.exe
+WV2NAME|MicrosoftEdgeWebview2Setup.exe
+WV2NAME|MicrosoftEdgeWebview2Setup.exehttps
+CACHE|core/corewebview2environmentoptions
+CACHE|core/corewebview2settings
+CACHE|earn.microsoft.com/en-us/microsoft-edge/webview2/reference/winrt/microsoft_web_webview2_
+CACHE|earn.microsoft.com/en-us/microsoft-edge/webview2/release-notes/
+CACHE|oper.microsoft.com/en-us/microsoft-edge/webview2/
+CACHE|TEMP\MicrosoftEdgeWebView2RuntimeInstaller.exe
+CACHE|TEMP\MicrosoftEdgeWebview2Setup.exe
+CACHE|WebView2.\n\n
+=== offline installer download probe (5MB range) ===
+OFFLINE_PROBE|code=OK|len=15140|ms=1521

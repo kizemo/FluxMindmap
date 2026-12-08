@@ -1,0 +1,16 @@
+22:00:01|uninstall|exit=0|dir=D:\Program Files\fluxmindmap
+22:00:01|cleared|prev=D:\Program Files\fluxmindmap
+22:00:01|started|pid=1088696
+22:00:02|window|hwnd=11670478|title=FluxMindmap Setup
+22:00:03|shot|page0-welcome|ok=True|bytes=20332|title=FluxMindmap Setup
+22:00:05|shot|page1-license|ok=True|bytes=19792|title=FluxMindmap Setup
+22:00:07|shot|page2-dir|ok=True|bytes=15003|title=FluxMindmap Setup
+22:00:09|after-cancel|dirStillExists=False
+22:01:09|uninstall|exit=0|dir=D:\Program Files\fluxmindmap
+22:01:09|cleared|prev=D:\Program Files\fluxmindmap
+22:01:09|started|pid=192536
+22:01:10|window|hwnd=40702844|title=FluxMindmap Setup
+22:01:11|shot|page0-welcome|ok=True|dpi=168|logical=477x391|bmp=835x684|bytes=40663|title=FluxMindmap Setup
+22:01:13|shot|page1-license|ok=True|dpi=168|logical=477x391|bmp=835x684|bytes=46465|title=FluxMindmap Setup
+22:01:15|shot|page2-dir|ok=True|dpi=168|logical=477x391|bmp=835x684|bytes=32322|title=FluxMindmap Setup
+22:01:17|after-cancel|dirStillExists=False
