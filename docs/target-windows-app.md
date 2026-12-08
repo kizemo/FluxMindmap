@@ -131,6 +131,12 @@
 
 **M4 结束 = 可以交付的 v0.1**（一个真正装在 Windows 上的思维导图应用）
 
+> 进度（2026-12-08）：M1 / M2 / M3 已完成，各自留有验收记录——`docs/m1-acceptance.md`、
+> `docs/m2-acceptance.md`、`docs/m3-acceptance.md`。M4 未开始。
+> M3 的 `.fmm` **注册表关联**因 NSIS 安装包未能在本机构建（联网拉 NSIS 与 WebView2
+> bootstrapper 反复挂成 0 字节 `.partial`）而**未做真机验证**，只验了「命令行传入 `.fmm`
+> → 应用启动后自动打开」这一段。
+
 ### 阶段二 · Rust 数据核心（约 2.5 周，可选）
 
 按 `docs/feasibility-rust-rewrite.md` §5 阶段 0–2 执行，但**绑定从 wasm/napi 改为 Tauri command**：

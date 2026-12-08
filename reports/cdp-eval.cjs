@@ -1,17 +1,21 @@
-// 通过 WebView2 远程调试端口直连 Tauri 应用里的页面，执行 JS 并回读结果。
-// 不装任何依赖：Node 22+ 自带全局 fetch / WebSocket。
+// 通用 CDP 求值器：对一个正在运行的 Tauri/WebView2 窗口执行任意 JS 表达式并打印结果。
+// 用途：验证一次性语义、临时探针，不必为每个小问题写一套连接代码。
 //
-// 用法: node cdp-eval.cjs <expression>
-// 退出码 0 = 求值成功；非 0 = 没连上或表达式报错。
+// 用法: node cdp-eval.cjs "<expression>"
+// 退出码 0 = 求值成功；2 = 连不上 / 表达式抛异常。
 
 const PORT = process.env.CDP_PORT || '9222'
-const EXPR = process.argv[2] || 'document.title'
+const expr = process.argv.slice(2).join(' ')
+if (!expr) {
+  console.error('usage: node cdp-eval.cjs "<js expression>"')
+  process.exit(2)
+}
 
 async function findPage() {
   const res = await fetch(`http://127.0.0.1:${PORT}/json/list`)
   const list = await res.json()
   const page = list.find(t => t.type === 'page' && t.url && !t.url.startsWith('devtools://'))
-  if (!page) throw new Error('no page target: ' + JSON.stringify(list.map(t => t.type + ':' + t.url)))
+  if (!page) throw new Error('no page target')
   return page
 }
 
@@ -46,25 +50,24 @@ function connect(wsUrl) {
 }
 
 ;(async () => {
-  let page, client
-  try {
-    page = await findPage()
-    client = await connect(page.webSocketDebuggerUrl)
-    const r = await client.send('Runtime.evaluate', {
-      expression: EXPR,
-      returnByValue: true,
-      awaitPromise: true,
-    })
-    if (r.exceptionDetails) {
-      console.log('EXCEPTION=' + JSON.stringify(r.exceptionDetails.exception?.description || r.exceptionDetails.text))
-      process.exit(3)
-    }
-    console.log('VALUE=' + JSON.stringify(r.result.value))
-    process.exit(0)
-  } catch (e) {
-    console.log('ERROR=' + e.message)
+  const page = await findPage()
+  const client = await connect(page.webSocketDebuggerUrl)
+  await client.send('Runtime.enable')
+  const r = await client.send('Runtime.evaluate', {
+    expression: expr,
+    returnByValue: true,
+    awaitPromise: true,
+    userGesture: true,
+  })
+  client.close()
+  if (r.exceptionDetails) {
+    const d = r.exceptionDetails
+    console.error('EXCEPTION: ' + (d.exception && d.exception.description ? d.exception.description : d.text))
     process.exit(2)
-  } finally {
-    if (client) client.close()
   }
-})()
+  console.log(JSON.stringify(r.result.value))
+  process.exit(0)
+})().catch(e => {
+  console.error('FATAL: ' + (e && e.message ? e.message : e))
+  process.exit(2)
+})

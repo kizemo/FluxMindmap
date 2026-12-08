@@ -1,0 +1,35 @@
+{"name":"export-svg","pass":true,"detail":{"returned":true,"bytes":27566,"foreignObject":true,"style":true}}
+{"name":"export-png","pass":true,"detail":{"returned":true,"width":3354,"height":1324,"bytes":251981}}
+{"name":"export-md","pass":true,"detail":{"returned":true,"bytes":314,"lines":17,"bullets":16,"expectedAtLeast":16,"first":"# FluxMindmap"}}
+{"name":"svg-self-contained","pass":true,"detail":{"externalRefs":[]}}
+{"name":"export-no-mutation","pass":true,"detail":{"nodes":17,"bytesBefore":1642,"bytesAfter":1642,"identical":true,"dirtyBefore":false,"dirtyAfter":false}}
+{"name":"insert-image","pass":false,"detail":{"returned":false,"clickedOn":"mecheck","imageNodes":0,"imageTopic":null,"urlPrefix":null,"size":null,"nodesBefore":17,"nodesAfter":17}}
+{"summary":true,"total":6,"failed":1}
+{"name":"export-svg","pass":true,"detail":{"returned":true,"bytes":27566,"foreignObject":true,"style":true}}
+{"name":"export-png","pass":true,"detail":{"returned":true,"width":3354,"height":1324,"bytes":251981}}
+{"name":"export-md","pass":true,"detail":{"returned":true,"bytes":314,"lines":17,"bullets":16,"expectedAtLeast":16,"first":"# FluxMindmap"}}
+{"name":"svg-self-contained","pass":true,"detail":{"externalRefs":[]}}
+{"name":"export-no-mutation","pass":true,"detail":{"nodes":17,"bytesBefore":1642,"bytesAfter":1642,"identical":true,"dirtyBefore":false,"dirtyAfter":false}}
+{"name":"insert-image","pass":false,"detail":{"returned":false,"clickedOn":"mecheck","hitTest":{"on":"me-tpc","insideNode":true},"imageNodes":0,"imageTopic":null,"urlPrefix":null,"size":null,"nodesBefore":17,"nodesAfter":17}}
+{"summary":true,"total":6,"failed":1}
+{"name":"export-svg","pass":true,"detail":{"returned":true,"bytes":27566,"foreignObject":true,"style":true}}
+{"name":"export-png","pass":true,"detail":{"returned":true,"width":3354,"height":1324,"bytes":251981}}
+{"name":"export-md","pass":true,"detail":{"returned":true,"bytes":314,"lines":17,"bullets":16,"expectedAtLeast":16,"first":"# FluxMindmap"}}
+{"name":"svg-self-contained","pass":true,"detail":{"externalRefs":[]}}
+{"name":"export-no-mutation","pass":true,"detail":{"nodes":17,"bytesBefore":1642,"bytesAfter":1642,"identical":true,"dirtyBefore":false,"dirtyAfter":false}}
+{"name":"insert-image","pass":false,"detail":{"returned":false,"clickedOn":"mecheck","hitTest":{"on":"me-tpc","insideNode":true},"imageNodes":0,"imageTopic":null,"urlPrefix":null,"size":null,"nodesBefore":17,"nodesAfter":17}}
+{"summary":true,"total":6,"failed":1}
+{"name":"export-svg","pass":true,"detail":{"returned":true,"bytes":27566,"foreignObject":true,"style":true}}
+{"name":"export-png","pass":true,"detail":{"returned":true,"width":3354,"height":1324,"bytes":251981}}
+{"name":"export-md","pass":true,"detail":{"returned":true,"bytes":314,"lines":17,"bullets":16,"expectedAtLeast":16,"first":"# FluxMindmap"}}
+{"name":"svg-self-contained","pass":true,"detail":{"externalRefs":[]}}
+{"name":"export-no-mutation","pass":true,"detail":{"nodes":17,"bytesBefore":1642,"bytesAfter":1642,"identical":true,"dirtyBefore":false,"dirtyAfter":false}}
+{"name":"insert-image","pass":false,"detail":{"returned":true,"clickedOn":"mecheck","hitTest":{"on":"me-tpc","insideNode":true},"imageNodes":0,"imageTopic":null,"urlPrefix":null,"size":null,"nodesBefore":17,"nodesAfter":17}}
+{"summary":true,"total":6,"failed":1}
+{"name":"export-svg","pass":true,"detail":{"returned":true,"bytes":27566,"foreignObject":true,"style":true}}
+{"name":"export-png","pass":true,"detail":{"returned":true,"width":3354,"height":1324,"bytes":251981}}
+{"name":"export-md","pass":true,"detail":{"returned":true,"bytes":314,"lines":17,"bullets":16,"expectedAtLeast":16,"first":"# FluxMindmap"}}
+{"name":"svg-self-contained","pass":true,"detail":{"externalRefs":[]}}
+{"name":"export-no-mutation","pass":true,"detail":{"nodes":17,"bytesBefore":1642,"bytesAfter":1642,"identical":true,"dirtyBefore":false,"dirtyAfter":false}}
+{"name":"insert-image","pass":true,"detail":{"returned":true,"clickedOn":"mecheck","hitTest":{"on":"me-tpc","insideNode":true},"imageNodes":1,"imageTopic":"M1 验收 · 四件事","urlPrefix":"data:image/png;base64,iV","size":[24,24],"nodesBefore":17,"nodesAfter":17}}
+{"summary":true,"total":6,"failed":0}

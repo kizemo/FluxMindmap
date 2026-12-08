@@ -12,6 +12,9 @@ Windows 桌面思维导图应用。内核基于 [mind-elixir](https://github.com
 **M2 已收口**：文件读写（`.json` 保存 / 打开）、原生菜单（文件 / 帮助）、自动保存、最近文件 —— 六项验收全部通过，
 外加 M1 五项回归。证据见 [`docs/m2-acceptance.md`](docs/m2-acceptance.md)。
 
+**M3 已收口**：导出 SVG / PNG / Markdown、图片插入（粘贴与拖入共用同一条链路）、`.fmm` 文件关联的命令行传递 —— 六项验收全部通过。
+证据见 [`docs/m3-acceptance.md`](docs/m3-acceptance.md)。
+
 已完成：
 
 - Tauri 2 外壳与 `FluxMindmap` 应用图标（由 `logo.png` 生成 ico / icns / png 全套）
