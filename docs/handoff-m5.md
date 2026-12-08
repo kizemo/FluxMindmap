@@ -150,6 +150,8 @@ FluxMindmap = 一个 Windows 桌面版思维导图应用。
     而**直连**（`-c http.proxy= -c https.proxy=`）反而在 connect 阶段挂死。
     ⇒ 标准写法：`git -C <repo> -c http.sslBackend=openssl push origin main`；
     回读远端同理加 `-c http.sslBackend=openssl ls-remote`。
+    ⚠ openssl 路线**偶发** `TLS connect error: error:0A000126:SSL routines::unexpected eof while reading`
+    （= 代理侧断链，不是仓库问题）→ **重试一次通常即成功**；必要时同命令连试 3–5 次。
     证据：`reports/git-push-debug.log`（`GIT_CURL_VERBOSE=1` 抓的 CONNECT/TLS/POST 全过程）。
 
 **沿用**：
