@@ -151,8 +151,10 @@ FluxMindmap = 一个 Windows 桌面版思维导图应用。
 
 ## 9. 待用户裁决
 
-1. **是否把 M4 的本地提交推送到 GitHub `main`**？远端 `origin/main` = `2abced8`（M3 主体 `a1c6010` + M3 文档
-   `2abced8` **已经推送过**，本地与远端 0/0 同步），**只有 M4 这一个 commit 还没推**。
+1. ~~**是否把 M4 的本地提交推送到 GitHub `main`**？~~ —— **已裁决：已推送**（2026-12-08，用户回复「推送」）。
+   推送 commit = `e4f4d76`（M4 收口，19 files changed）；推送前 `origin/main` = `2abced8`，本地领先 1 个 commit；
+   推送后回读 `git ls-remote origin refs/heads/main` = `e4f4d76414635b48b434ca22e0831f5fbe34effc`，
+   `rev-list --left-right --count origin/main...main` = `0  0`，本地与远端完全同步。
 2. **是否采购代码签名证书**？不签的话对外分发时 SmartScreen 必拦（用户要点「更多信息 → 仍要运行」）。
 3. **是否启动阶段二（Rust 数据核心）**？
 
@@ -160,8 +162,9 @@ FluxMindmap = 一个 Windows 桌面版思维导图应用。
 
 ```
 分支：main
-远端：origin/main = 2abced8（M3 文档）—— M1/M2/M3 均已推送，本地与远端同步
-未推送：M4 这一个 commit（收口后）
+远端：origin/main = e4f4d76（M4 收口）—— M1/M2/M3/M4 均已推送，本地与远端 0/0 同步
+未推送：无
+本轮 M4 提交：e4f4d76「M4: NSIS 打包 + 安装器 + 卸载钩子 + 真机安装验收（九项全过）」（19 files changed）
 本轮改动文件：
   M package.json / pnpm-lock.yaml     —— Tauri CLI 降到 2.12.0
   M src-tauri/tauri.conf.json          —— 加 bundle.windows.nsis.installerHooks

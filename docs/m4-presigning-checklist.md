@@ -146,7 +146,7 @@ Select-String -Path dist\assets\*.js -Pattern 'F:\soft','C:\Users','localhost:14
 | 项 | 现状 |
 |---|---|
 | Git tag | **无** |
-| GitHub Release | **无**（远端 `main` 仍停在 `9cacb53`，M3+M4 改动只在本地） |
+| GitHub Release | **无**（远端 `main` = `e4f4d76`，M1–M4 代码与文档均已推送；**尚未打 tag、未建 Release**） |
 | 自动更新 | **未接入** `tauri-updater`（`bundle.createUpdaterArtifacts` 未开），客户端无更新通道 |
 | 回滚方案 | 卸载器可完整卸载（目录 + 注册表关联全清）；回滚旧版本＝先卸载再装旧包 |
 
